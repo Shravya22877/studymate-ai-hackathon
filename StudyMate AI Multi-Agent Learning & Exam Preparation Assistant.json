@@ -1,0 +1,619 @@
+{
+  "version": "1.0",
+  "diagramId": "exported",
+  "title": "Architecture Diagram",
+  "nodes": [
+    {
+      "id": "web-dashboard",
+      "type": "frontend",
+      "label": "Web Dashboard",
+      "generic_name": "student dashboard",
+      "ports": [
+        {
+          "id": "out",
+          "label": "out",
+          "side": "right"
+        }
+      ],
+      "data": {
+        "description": "React-based student dashboard for uploading materials and interacting with the AI agent.",
+        "tech": [
+          "React",
+          "Next.js",
+          "Tailwind CSS",
+          "Lucide React"
+        ],
+        "cloud": "aws",
+        "isolated": false
+      }
+    },
+    {
+      "id": "api-gateway",
+      "type": "api-gateway",
+      "label": "API Gateway",
+      "generic_name": "api gateway",
+      "ports": [
+        {
+          "id": "in",
+          "label": "in",
+          "side": "left"
+        },
+        {
+          "id": "out",
+          "label": "out",
+          "side": "right"
+        }
+      ],
+      "data": {
+        "description": "Entry point for all client requests, handling routing and rate limiting.",
+        "tech": [
+          "Kong",
+          "Nginx"
+        ],
+        "cloud": "aws",
+        "isolated": false
+      }
+    },
+    {
+      "id": "enkrypt-guardrails",
+      "type": "service",
+      "label": "Enkrypt AI Guardrails",
+      "generic_name": "security guardrails",
+      "ports": [
+        {
+          "id": "in",
+          "label": "in",
+          "side": "left"
+        },
+        {
+          "id": "out",
+          "label": "out",
+          "side": "right"
+        }
+      ],
+      "data": {
+        "description": "Security layer for AI safety, prompt injection protection, and PII masking.",
+        "tech": [
+          "Enkrypt AI",
+          "Python"
+        ],
+        "cloud": "aws",
+        "isolated": false
+      }
+    },
+    {
+      "id": "mastra-orchestrator",
+      "type": "service",
+      "label": "Mastra Orchestrator",
+      "generic_name": "agent orchestrator",
+      "ports": [
+        {
+          "id": "in",
+          "label": "in",
+          "side": "left"
+        },
+        {
+          "id": "out",
+          "label": "out",
+          "side": "right"
+        },
+        {
+          "id": "db",
+          "label": "db",
+          "side": "bottom"
+        }
+      ],
+      "data": {
+        "description": "Central supervisor using Mastra to coordinate multi-agent workflows and manage state.",
+        "tech": [
+          "Python",
+          "Mastra",
+          "LangGraph"
+        ],
+        "cloud": "aws",
+        "isolated": false
+      }
+    },
+    {
+      "id": "doc-processing-agent",
+      "type": "service",
+      "label": "Doc Processing Agent",
+      "generic_name": "document processor agent",
+      "ports": [
+        {
+          "id": "in",
+          "label": "in",
+          "side": "left"
+        },
+        {
+          "id": "out",
+          "label": "out",
+          "side": "right"
+        },
+        {
+          "id": "storage",
+          "label": "storage",
+          "side": "bottom"
+        }
+      ],
+      "data": {
+        "description": "Agent responsible for PDF extraction, semantic chunking, and metadata enrichment.",
+        "tech": [
+          "Python",
+          "PyPDF2",
+          "Unstructured.io",
+          "Mastra"
+        ],
+        "cloud": "aws",
+        "isolated": false
+      }
+    },
+    {
+      "id": "retrieval-agent",
+      "type": "service",
+      "label": "Retrieval Agent",
+      "generic_name": "retrieval agent",
+      "ports": [
+        {
+          "id": "in",
+          "label": "in",
+          "side": "left"
+        },
+        {
+          "id": "out",
+          "label": "out",
+          "side": "right"
+        }
+      ],
+      "data": {
+        "description": "Specialized agent for semantic search and context retrieval from the vector database.",
+        "tech": [
+          "Python",
+          "Mastra",
+          "Qdrant SDK"
+        ],
+        "cloud": "aws",
+        "isolated": false
+      }
+    },
+    {
+      "id": "doubt-solving-agent",
+      "type": "service",
+      "label": "Doubt Solving Agent",
+      "generic_name": "doubt solving agent",
+      "ports": [
+        {
+          "id": "in",
+          "label": "in",
+          "side": "left"
+        },
+        {
+          "id": "out",
+          "label": "out",
+          "side": "right"
+        }
+      ],
+      "data": {
+        "description": "Agent that answers student doubts using RAG and provides source citations.",
+        "tech": [
+          "Python",
+          "Mastra",
+          "OpenAI GPT-4o"
+        ],
+        "cloud": "aws",
+        "isolated": false
+      }
+    },
+    {
+      "id": "quiz-gen-agent",
+      "type": "service",
+      "label": "Quiz Gen Agent",
+      "generic_name": "quiz generation agent",
+      "ports": [
+        {
+          "id": "in",
+          "label": "in",
+          "side": "left"
+        },
+        {
+          "id": "out",
+          "label": "out",
+          "side": "right"
+        }
+      ],
+      "data": {
+        "description": "Agent that generates MCQs and quizzes based on the uploaded study materials.",
+        "tech": [
+          "Python",
+          "Mastra",
+          "Claude 3.5 Sonnet"
+        ],
+        "cloud": "aws",
+        "isolated": false
+      }
+    },
+    {
+      "id": "revision-notes-agent",
+      "type": "service",
+      "label": "Revision Notes Agent",
+      "generic_name": "revision notes agent",
+      "ports": [
+        {
+          "id": "in",
+          "label": "in",
+          "side": "left"
+        },
+        {
+          "id": "out",
+          "label": "out",
+          "side": "right"
+        }
+      ],
+      "data": {
+        "description": "Agent that creates concise revision notes and identifies exam-focused topics.",
+        "tech": [
+          "Python",
+          "Mastra",
+          "OpenAI GPT-4o-mini"
+        ],
+        "cloud": "aws",
+        "isolated": false
+      }
+    },
+    {
+      "id": "qdrant-vector-db",
+      "type": "database",
+      "label": "Qdrant Vector DB",
+      "generic_name": "vector database",
+      "ports": [
+        {
+          "id": "in",
+          "label": "in",
+          "side": "left"
+        }
+      ],
+      "data": {
+        "description": "Vector database for storing and searching document embeddings.",
+        "tech": [
+          "Qdrant"
+        ],
+        "cloud": "aws",
+        "isolated": false
+      }
+    },
+    {
+      "id": "postgres-db",
+      "type": "database",
+      "label": "PostgreSQL DB",
+      "generic_name": "relational database",
+      "ports": [
+        {
+          "id": "in",
+          "label": "in",
+          "side": "top"
+        }
+      ],
+      "data": {
+        "description": "Relational database for user profiles, learning history, and document metadata.",
+        "tech": [
+          "PostgreSQL",
+          "Prisma"
+        ],
+        "cloud": "aws",
+        "isolated": false
+      }
+    },
+    {
+      "id": "blob-storage",
+      "type": "database",
+      "label": "S3 Blob Storage",
+      "generic_name": "object storage",
+      "ports": [
+        {
+          "id": "in",
+          "label": "in",
+          "side": "top"
+        }
+      ],
+      "data": {
+        "description": "Object storage for raw uploaded PDFs and study materials.",
+        "tech": [
+          "AWS S3"
+        ],
+        "cloud": "aws",
+        "isolated": false
+      }
+    },
+    {
+      "id": "llm-provider",
+      "type": "service",
+      "label": "LLM Provider (OpenAI/Anthropic)",
+      "generic_name": "llm provider",
+      "ports": [
+        {
+          "id": "in",
+          "label": "in",
+          "side": "left"
+        }
+      ],
+      "data": {
+        "description": "External LLM provider for reasoning and text generation.",
+        "tech": [
+          "OpenAI",
+          "Anthropic"
+        ],
+        "cloud": "external",
+        "isolated": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "web-to-gw",
+      "source": {
+        "nodeId": "web-dashboard",
+        "portId": "out"
+      },
+      "target": {
+        "nodeId": "api-gateway",
+        "portId": "in"
+      },
+      "type": "http",
+      "label": null
+    },
+    {
+      "id": "gw-to-guard",
+      "source": {
+        "nodeId": "api-gateway",
+        "portId": "out"
+      },
+      "target": {
+        "nodeId": "enkrypt-guardrails",
+        "portId": "in"
+      },
+      "type": "internal-api",
+      "label": null
+    },
+    {
+      "id": "guard-to-orch",
+      "source": {
+        "nodeId": "enkrypt-guardrails",
+        "portId": "out"
+      },
+      "target": {
+        "nodeId": "mastra-orchestrator",
+        "portId": "in"
+      },
+      "type": "internal-api",
+      "label": null
+    },
+    {
+      "id": "orch-to-doc",
+      "source": {
+        "nodeId": "mastra-orchestrator",
+        "portId": "out"
+      },
+      "target": {
+        "nodeId": "doc-processing-agent",
+        "portId": "in"
+      },
+      "type": "internal-api",
+      "label": null
+    },
+    {
+      "id": "orch-to-doubt",
+      "source": {
+        "nodeId": "mastra-orchestrator",
+        "portId": "out"
+      },
+      "target": {
+        "nodeId": "doubt-solving-agent",
+        "portId": "in"
+      },
+      "type": "internal-api",
+      "label": null
+    },
+    {
+      "id": "orch-to-quiz",
+      "source": {
+        "nodeId": "mastra-orchestrator",
+        "portId": "out"
+      },
+      "target": {
+        "nodeId": "quiz-gen-agent",
+        "portId": "in"
+      },
+      "type": "internal-api",
+      "label": null
+    },
+    {
+      "id": "orch-to-rev",
+      "source": {
+        "nodeId": "mastra-orchestrator",
+        "portId": "out"
+      },
+      "target": {
+        "nodeId": "revision-notes-agent",
+        "portId": "in"
+      },
+      "type": "internal-api",
+      "label": null
+    },
+    {
+      "id": "doc-to-storage",
+      "source": {
+        "nodeId": "doc-processing-agent",
+        "portId": "storage"
+      },
+      "target": {
+        "nodeId": "blob-storage",
+        "portId": "in"
+      },
+      "type": "database",
+      "label": null
+    },
+    {
+      "id": "doc-to-qdrant",
+      "source": {
+        "nodeId": "doc-processing-agent",
+        "portId": "out"
+      },
+      "target": {
+        "nodeId": "qdrant-vector-db",
+        "portId": "in"
+      },
+      "type": "database",
+      "label": null
+    },
+    {
+      "id": "doubt-to-retrieval",
+      "source": {
+        "nodeId": "doubt-solving-agent",
+        "portId": "out"
+      },
+      "target": {
+        "nodeId": "retrieval-agent",
+        "portId": "in"
+      },
+      "type": "internal-api",
+      "label": null
+    },
+    {
+      "id": "quiz-to-retrieval",
+      "source": {
+        "nodeId": "quiz-gen-agent",
+        "portId": "out"
+      },
+      "target": {
+        "nodeId": "retrieval-agent",
+        "portId": "in"
+      },
+      "type": "internal-api",
+      "label": null
+    },
+    {
+      "id": "rev-to-retrieval",
+      "source": {
+        "nodeId": "revision-notes-agent",
+        "portId": "out"
+      },
+      "target": {
+        "nodeId": "retrieval-agent",
+        "portId": "in"
+      },
+      "type": "internal-api",
+      "label": null
+    },
+    {
+      "id": "retrieval-to-qdrant",
+      "source": {
+        "nodeId": "retrieval-agent",
+        "portId": "out"
+      },
+      "target": {
+        "nodeId": "qdrant-vector-db",
+        "portId": "in"
+      },
+      "type": "database",
+      "label": null
+    },
+    {
+      "id": "doubt-to-llm",
+      "source": {
+        "nodeId": "doubt-solving-agent",
+        "portId": "out"
+      },
+      "target": {
+        "nodeId": "llm-provider",
+        "portId": "in"
+      },
+      "type": "http",
+      "label": null
+    },
+    {
+      "id": "quiz-to-llm",
+      "source": {
+        "nodeId": "quiz-gen-agent",
+        "portId": "out"
+      },
+      "target": {
+        "nodeId": "llm-provider",
+        "portId": "in"
+      },
+      "type": "http",
+      "label": null
+    },
+    {
+      "id": "rev-to-llm",
+      "source": {
+        "nodeId": "revision-notes-agent",
+        "portId": "out"
+      },
+      "target": {
+        "nodeId": "llm-provider",
+        "portId": "in"
+      },
+      "type": "http",
+      "label": null
+    },
+    {
+      "id": "orch-to-pg",
+      "source": {
+        "nodeId": "mastra-orchestrator",
+        "portId": "db"
+      },
+      "target": {
+        "nodeId": "postgres-db",
+        "portId": "in"
+      },
+      "type": "database",
+      "label": null
+    }
+  ],
+  "groups": [
+    {
+      "children": [
+        "web-dashboard"
+      ],
+      "id": "client-group",
+      "label": "Client Layer"
+    },
+    {
+      "children": [
+        "api-gateway",
+        "enkrypt-guardrails"
+      ],
+      "id": "edge-group",
+      "label": "Edge & Security Layer"
+    },
+    {
+      "children": [
+        "mastra-orchestrator",
+        "doc-processing-agent",
+        "retrieval-agent",
+        "doubt-solving-agent",
+        "quiz-gen-agent",
+        "revision-notes-agent"
+      ],
+      "id": "agent-group",
+      "label": "Mastra Multi-Agent Orchestration"
+    },
+    {
+      "children": [
+        "qdrant-vector-db",
+        "postgres-db",
+        "blob-storage"
+      ],
+      "id": "data-group",
+      "label": "Data Persistence Layer"
+    },
+    {
+      "children": [
+        "llm-provider"
+      ],
+      "id": "external-group",
+      "label": "External AI Services"
+    }
+  ],
+  "metadata": {}
+}
